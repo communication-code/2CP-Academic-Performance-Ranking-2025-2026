@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forbes Classement 2CP — Top 10</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-dark: #8B6914;
+    --crimson: #8B0000;
+    --crimson-mid: #B22222;
+    --crimson-light: #DC143C;
+    --black: #0A0A0A;
+    --black-mid: #1A1A1A;
+    --black-soft: #2A2A2A;
+    --white: #FAF7F2;
+    --cream: #F5EDD8;
+    --gray: #888;
+  }
+
+  body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'EB Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* === HEADER === */
+  .masthead {
+    background: var(--black);
+    border-bottom: 3px solid var(--gold);
+    padding: 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 60px,
+      rgba(201,168,76,0.04) 60px,
+      rgba(201,168,76,0.04) 61px
+    );
+  }
+
+  .masthead-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0 12px;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    position: relative;
+    z-index: 1;
+  }
+
+  .masthead-meta {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .masthead-issue {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .forbes-logo {
+    text-align: center;
+    padding: 28px 0 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .forbes-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(201,168,76,0.2);
+  }
+
+  .forbes-tagline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .cover-banner {
+    background: var(--crimson);
+    margin: 0 -60px;
+    padding: 10px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .cover-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+
+  .cover-banner-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+  }
+
+  /* === HERO SECTION === */
+  .hero {
+    background: var(--black-mid);
+    padding: 50px 60px 40px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 60px;
+    align-items: center;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '"';
+    position: absolute;
+    right: 40px;
+    top: -20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 300px;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-number-container {
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-rank-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--crimson-light);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .hero-rank {
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 2px 2px 0 var(--gold-dark), 4px 4px 0 rgba(139,105,20,0.3);
+  }
+
+  .hero-rank-suffix {
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    color: var(--gold-dark);
+    letter-spacing: 2px;
+  }
+
+  .hero-separator {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    margin: 0 auto 12px;
+  }
+
+  .hero-content {}
+
+  .hero-edition {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--crimson-light);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 46px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+
+  .hero-score {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 12px 0 18px;
+  }
+
+  .hero-score-value {
+    font-family: 'Oswald', sans-serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .hero-score-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 12px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .hero-desc {
+    font-size: 16px;
+    color: rgba(250,247,242,0.65);
+    line-height: 1.6;
+    font-style: italic;
+    border-left: 3px solid var(--crimson);
+    padding-left: 16px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--crimson);
+    color: var(--white);
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    margin-top: 16px;
+  }
+
+  .hero-badge::before {
+    content: '★';
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  /* === STATS BAR === */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+
+  .stat-cell {
+    padding: 20px 30px;
+    border-right: 1px solid rgba(201,168,76,0.15);
+    text-align: center;
+  }
+
+  .stat-cell:last-child { border-right: none; }
+
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gray);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* === SECTION HEADER === */
+  .section-header {
+    padding: 36px 60px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .section-title-group {}
+
+  .section-overline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--crimson-light);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .section-divider {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(201,168,76,0.5), transparent);
+    margin: 0 30px;
+    margin-top: 26px;
+  }
+
+  .section-count {
+    font-family: 'Oswald', sans-serif;
+    font-size: 11px;
+    color: var(--gray);
+    letter-spacing: 1px;
+    margin-top: 26px;
+  }
+
+  /* === LIST TABLE === */
+  .ranking-table {
+    padding: 0 60px 50px;
+  }
+
+  .ranking-header {
+    display: grid;
+    grid-template-columns: 80px 1fr 180px 120px;
+    padding: 8px 20px;
+    margin-bottom: 4px;
+  }
+
+  .ranking-header span {
+    font-family: 'Oswald', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gray);
+    text-transform: uppercase;
+  }
+
+  .ranking-header span:last-child { text-align: right; }
+  .ranking-header span:nth-child(3) { text-align: center; }
+
+  .ranking-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 180px 120px;
+    align-items: center;
+    padding: 16px 20px;
+    margin-bottom: 3px;
+    background: var(--black-mid);
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ranking-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    background: linear-gradient(90deg, rgba(201,168,76,0.05), transparent);
+    transition: width 0.3s ease;
+  }
+
+  .ranking-row:hover::before { width: 100%; }
+  .ranking-row:hover { border-left-color: var(--gold); }
+
+  .ranking-row.top3 { background: rgba(139,0,0,0.15); border-left-color: var(--crimson); }
+  .ranking-row.top1 { background: rgba(201,168,76,0.08); border-left-color: var(--gold); }
+
+  .rank-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--black-soft);
+    -webkit-text-stroke: 1px rgba(201,168,76,0.4);
+    line-height: 1;
+  }
+
+  .rank-num.gold { color: var(--gold); -webkit-text-stroke: none; }
+  .rank-num.silver { color: #C0C0C0; -webkit-text-stroke: none; }
+  .rank-num.bronze { color: #CD7F32; -webkit-text-stroke: none; }
+
+  .row-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.3px;
+  }
+
+  .row-name small {
+    display: block;
+    font-family: 'EB Garamond', serif;
+    font-size: 12px;
+    color: var(--gray);
+    font-weight: 400;
+    font-style: italic;
+    margin-top: 1px;
+  }
+
+  .row-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+  }
+
+  .row-bar-bg {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .row-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  .row-score {
+    font-family: 'Oswald', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    text-align: right;
+    letter-spacing: 0.5px;
+  }
+
+  .row-score.gold-score { color: var(--gold); }
+  .row-score.silver-score { color: #C0C0C0; }
+  .row-score.bronze-score { color: #CD7F32; }
+  .row-score.normal-score { color: var(--white); }
+
+  .row-score span {
+    font-size: 11px;
+    color: var(--gray);
+    font-weight: 300;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    background: var(--black-mid);
+    border-top: 3px solid var(--crimson);
+    padding: 30px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--gray);
+    font-style: italic;
+  }
+
+  .footer-center {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+
+  .footer-right {
+    font-family: 'Oswald', sans-serif;
+    font-size: 10px;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-align: right;
+  }
+
+  /* === DECORATIVE === */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 60px;
+    opacity: 0.4;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .ranking-row {
+    animation: fadeInUp 0.5s ease both;
+  }
+
+  .ranking-row:nth-child(1) { animation-delay: 0.05s; }
+  .ranking-row:nth-child(2) { animation-delay: 0.1s; }
+  .ranking-row:nth-child(3) { animation-delay: 0.15s; }
+  .ranking-row:nth-child(4) { animation-delay: 0.2s; }
+  .ranking-row:nth-child(5) { animation-delay: 0.25s; }
+  .ranking-row:nth-child(6) { animation-delay: 0.3s; }
+  .ranking-row:nth-child(7) { animation-delay: 0.35s; }
+  .ranking-row:nth-child(8) { animation-delay: 0.4s; }
+  .ranking-row:nth-child(9) { animation-delay: 0.45s; }
+  .ranking-row:nth-child(10) { animation-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="masthead-top">
+    <div class="masthead-meta">Année Académique 2025–2026 &nbsp;·&nbsp; Semestre 1</div>
+    <div class="masthead-meta">Classement d'Excellence</div>
+    <div class="masthead-issue">2CP — Classe Préparatoire</div>
+  </div>
+  <div class="forbes-logo">
+    <div class="forbes-tagline">Édition Académique &nbsp;·&nbsp; Classement des Meilleurs Étudiants</div>
+  </div>
+  <div class="cover-banner">
+    <div class="cover-banner-title">Top 10 — Prépas 2CP</div>
+    <div class="cover-banner-sub">Les dix élites de la deuxième année de classes préparatoires</div>
+  </div>
+</div>
+
+<!-- HERO: #1 -->
+<div class="hero">
+  <div class="hero-number-container">
+    <div class="hero-rank-label">Rang National</div>
+    <div class="hero-rank">#1</div>
+    <div class="hero-rank-suffix">EXCELLENCE</div>
+    <div class="hero-separator"></div>
+    <div class="hero-badge">Meilleur étudiant 2CP</div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-edition">Édition 2025–2026 &nbsp;/&nbsp; Semestre 1 &nbsp;/&nbsp; 2CP</div>
+    <div class="hero-name">AMEZDAT<br>Alicia</div>
+    <div class="hero-score">
+      <div class="hero-score-value">16,93</div>
+      <div class="hero-score-label">/ 20 &nbsp;·&nbsp; Moyenne Générale</div>
+    </div>
+    <div class="hero-desc">
+      Tête de promotion sur 357 étudiants. Un parcours remarquable qui place Alicia Amezdat au sommet de la promotion 2CP, incarnant l'excellence académique de la classe préparatoire.
+    </div>
+  </div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-cell">
+    <div class="stat-value">357</div>
+    <div class="stat-label">Étudiants au total</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value">16,93</div>
+    <div class="stat-label">Meilleure moyenne</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value">15,13</div>
+    <div class="stat-label">Moyenne No. 10</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-value">2CP</div>
+    <div class="stat-label">Classe Préparatoire</div>
+  </div>
+</div>
+
+<div class="gold-rule" style="margin-top:0;"></div>
+
+<!-- SECTION HEADER -->
+<div class="section-header">
+  <div class="section-title-group">
+    <div class="section-overline">Classement Officiel</div>
+    <div class="section-title">Le Top 10 de la Promotion</div>
+  </div>
+  <div class="section-divider"></div>
+  <div class="section-count">10 sur 357 étudiants</div>
+</div>
+
+<!-- RANKING LIST -->
+<div class="ranking-table">
+  <div class="ranking-header">
+    <span>Rang</span>
+    <span>Nom Complet</span>
+    <span>Performance</span>
+    <span style="text-align:right">Moyenne</span>
+  </div>
+
+  <!-- Row 1 -->
+  <div class="ranking-row top1">
+    <div class="rank-num gold">1</div>
+    <div class="row-name">AMEZDAT Alicia
+      <small>Première de promotion &nbsp;·&nbsp; 357 étudiants</small>
+    </div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:100%"></div></div>
+    </div>
+    <div class="row-score gold-score">16,93 <span>/20</span></div>
+  </div>
+
+  <!-- Row 2 -->
+  <div class="ranking-row top3">
+    <div class="rank-num silver">2</div>
+    <div class="row-name">BOUCHAREB Imene</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:98.8%"></div></div>
+    </div>
+    <div class="row-score silver-score">16,73 <span>/20</span></div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="ranking-row top3">
+    <div class="rank-num bronze">3</div>
+    <div class="row-name">ABBAD Ahmed</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:98.5%"></div></div>
+    </div>
+    <div class="row-score bronze-score">16,67 <span>/20</span></div>
+  </div>
+
+  <!-- Row 4 -->
+  <div class="ranking-row">
+    <div class="rank-num">4</div>
+    <div class="row-name">GUENOUN Mastigas</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:97.2%"></div></div>
+    </div>
+    <div class="row-score normal-score">16,46 <span>/20</span></div>
+  </div>
+
+  <!-- Row 5 -->
+  <div class="ranking-row">
+    <div class="rank-num">5</div>
+    <div class="row-name">ISMAIL TAYEB Abderahim</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:95.6%"></div></div>
+    </div>
+    <div class="row-score normal-score">16,19 <span>/20</span></div>
+  </div>
+
+  <!-- Row 6 -->
+  <div class="ranking-row">
+    <div class="rank-num">6</div>
+    <div class="row-name">DJENADI Sarah</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:93.5%"></div></div>
+    </div>
+    <div class="row-score normal-score">15,82 <span>/20</span></div>
+  </div>
+
+  <!-- Row 7 -->
+  <div class="ranking-row">
+    <div class="rank-num">7</div>
+    <div class="row-name">CHELOUAH Mounia</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:93.4%"></div></div>
+    </div>
+    <div class="row-score normal-score">15,81 <span>/20</span></div>
+  </div>
+
+  <!-- Row 8 -->
+  <div class="ranking-row">
+    <div class="rank-num">8</div>
+    <div class="row-name">BOUKHANOUF Abdelhak</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:91.8%"></div></div>
+    </div>
+    <div class="row-score normal-score">15,54 <span>/20</span></div>
+  </div>
+
+  <!-- Row 9 -->
+  <div class="ranking-row">
+    <div class="rank-num">9</div>
+    <div class="row-name">ALEM Rayane</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:89.8%"></div></div>
+    </div>
+    <div class="row-score normal-score">15,20 <span>/20</span></div>
+  </div>
+
+  <!-- Row 10 -->
+  <div class="ranking-row">
+    <div class="rank-num">10</div>
+    <div class="row-name">BOULEMNAKHER Taqiyeddine</div>
+    <div class="row-bar-wrap">
+      <div class="row-bar-bg"><div class="row-bar-fill" style="width:89.4%"></div></div>
+    </div>
+    <div class="row-score normal-score">15,13 <span>/20</span></div>
+  </div>
+
+</div>
+
+<div class="gold-rule"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-left">
+    « L'excellence n'est pas un acte, c'est une habitude. »<br>
+    Aristote
+  </div>
+  <div class="footer-center"></div>
+  <div class="footer-right">
+    CLASSEMENT 2CP<br>
+    2025 – 2026 · S1<br>
+    TOP 10 / 357
+  </div>
+</div>
+
+</body>
+</html>
